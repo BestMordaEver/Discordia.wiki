@@ -8,7 +8,7 @@ Represents an interaction that your application receives when a user uses a mess
 
 | Name | Type | Description |
 |-|-|-|
-| author | [[User]] | The object of the user that created the interaction. |
+| user | [[User]] | The object of the user that created the interaction. |
 | channel | [[TextChannel]] | The channel in which this interaction happened. |
 | client | [[Client]] | A shortcut to the client object to which this container is visible. |
 | createdAt | number | The Unix time in seconds at which this object was created by Discord. Additional decimal points may be present, though only the first 3 (milliseconds) should be considered accurate. Equivalent to `Date.parseSnowflake(Snowflake.id)`. |
