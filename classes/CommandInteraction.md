@@ -24,12 +24,12 @@ Represents an interaction that your application receives when a user uses an app
 
 | Name | Type | Description |
 |-|-|-|
-| type | string | The ID of the invoked command. |
-| type | [[Member]]/[[Message]]/nil | Member or message targetted by a user or message command. |
-| type | [[Cache]]/nil | Cache of command options received from the user. |
-| type | number | The type of the invoked command. See the `applicationCommandType` enumeration for a human-readable representation. |
-| type | string | The name of the invoked command. |
-| type | CommandOption/nil | Suboption if this option is a group or subcommand. Only exists when there's one suboption. |
+| commandId | string | The ID of the invoked command. |
+| commandType | number | The type of the invoked command. See the `applicationCommandType` enumeration for a human-readable representation. |
+| commandName | string | The name of the invoked command. |
+| target | [[Member]]/[[Message]]/nil | Member or message targetted by a user or message command. |
+| options | [[Cache]]/nil | Cache of command options received from the user. |
+| option | CommandOption/nil | Suboption if this option is a group or subcommand. Only exists when there's one suboption. |
 
 ## Methods Inherited From [[MessagingInteraction]]
 
