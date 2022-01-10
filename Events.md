@@ -212,6 +212,18 @@ Emitted when a guild member leaves a voice channel.
 Emitted when a guild's text channel's webhooks have updated.
 - `channel` - the channel in which the webhook updated
 
+### autocompleteInteraction
+Emitted when user starts filling a command option that has autocomplete enabled.
+- `interaction` - the interaction data with partial user input data
+
+### commandInteraction
+Emitted when user uses a slash command.
+- `interaction` - the interaction data with user input data
+
+### componentInteraction
+Emitted when user interacts with message component.
+- `interaction` - the interaction data with component data
+
 ## Logging Events
 
 ### debug
