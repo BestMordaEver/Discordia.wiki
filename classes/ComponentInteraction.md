@@ -27,7 +27,7 @@ Represents an interaction that your application receives when a user uses a mess
 | componentType | number | The component type. See the `componentType` enumeration for a human-readable representation. |
 | customId | string | Developer defined custom ID for this component. |
 | message | [[Message]] | The message on which this component exists. |
-| values | table/nil | Array of (select option)[https://discord.com/developers/docs/interactions/message-components#select-menu-object-select-option-structure] values. This will exist only for select menu components. |
+| values | table/nil | Array of [select option](https://discord.com/developers/docs/interactions/message-components#select-menu-object-select-option-structure) values. This will exist only for select menu components. |
 
 ## Methods Inherited From [[MessagingInteraction]]
 
