@@ -8,13 +8,18 @@ Represents a relationship between the current user and another Discord user. Thi
 
 | Name | Type | Description |
 |-|-|-|
-| activity | [[Activity]]/nil | The Activity that this presence represents. |
 | client | [[Client]] | A shortcut to the client object to which this container is visible. |
+| competing | [[Activity]]/nil | The competing Activity that this presence represents. |
+| custom | [[Activity]]/nil | The custom status Activity that this presence represents. |
 | desktopStatus | string | The user's desktop status (online, dnd, idle, offline). |
+| listening | [[Activity]]/nil | The listening Activity that this presence represents. |
 | mobileStatus | string | The user's mobile status (online, dnd, idle, offline). |
 | parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
+| playing | [[Activity]]/nil | The game Activity that this presence represents. |
 | status | string | The user's overall status (online, dnd, idle, offline). |
+| streaming | [[Activity]]/nil | The streaming Activity that this presence represents. |
 | user | [[User]] | The user that this presence represents. |
+| watching | [[Activity]]/nil | The watching Activity that this presence represents. |
 | webStatus | string | The user's web status (online, dnd, idle, offline). |
 
 ## Properties

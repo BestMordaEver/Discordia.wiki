@@ -18,6 +18,7 @@ Represents a text channel in a Discord guild, where guild members and webhooks c
 | name | string | The name of the channel. This should be between 2 and 100 characters in length. |
 | parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
 | permissionOverwrites | [[Cache]] | An iterable cache of all overwrites that exist in this channel. To access an overwrite that may exist, but is not cached, use `GuildChannel:getPermissionOverwriteFor`. |
+| permissions | [[Permissions]]/nil | Computed permissions for the invoking user in the channel, including overwrites. Only included when part of the resolved data received on a slash command interaction. |
 | position | number | The position of the channel, where 0 is the highest. |
 | private | boolean | Whether the "everyone" role has permission to view this channel. In the Discord channel, private text channels are indicated with a lock icon and private voice channels are not visible. |
 | timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available. Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |

@@ -18,12 +18,14 @@ Defines the base methods and properties for all Discord interactions.
 
 | Name | Type | Description |
 |-|-|-|
-| author | [[User]] | The object of the user that created the interaction. |
 | channel | [[TextChannel]] | The channel in which this interaction happened. |
 | guild | [[Guild]]/nil | The guild in which this interaction happened. This will not exist if the interaction was not sent in a guild text channel. Equivalent to `Interaction.channel.guild`. |
+| guild_locale | string/nil | The guild's preferred locale, if invoked in a guild. |
+| locale | string | The selected language of the invoking user. |
 | member | [[Member]]/nil | The member object of the interaction user. This will not exist if the interaction was not sent in a guild text channel or if the member object is not cached. Equivalent to `Interaction.guild.members:get(Interaction.author.id)`. |
 | token | string | A continuation token for responding to the interaction. Valid for 15 minutes. |
 | type | number | The interaction type. See the `interactionType` enumeration for a human-readable representation. |
+| user | [[User]] | The object of the user that created the interaction. |
 
 ## Methods Inherited From [[Snowflake]]
 

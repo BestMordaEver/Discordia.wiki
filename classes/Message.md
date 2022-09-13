@@ -23,6 +23,7 @@ Represents a text message sent in a Discord text channel. Messages can contain s
 | author | [[User]] | The object of the user that created the message. |
 | channel | [[TextChannel]] | The channel in which this message was sent. |
 | cleanContent | string | The message content with all recognized mentions replaced by names and with @everyone and @here mentions escaped by a zero-width space (ZWSP). |
+| components | table | A raw data table that contains all components that exist for this message. If there are none, this table will not be present. |
 | content | string | The raw message content. This should be between 0 and 2000 characters in length. |
 | editedTimestamp | string/nil | The date and time at which the message was most recently edited, represented as an ISO 8601 string plus microseconds when available. |
 | embed | table/nil | A raw data table that represents the first rich embed that exists in this message. See the Discord documentation for more information. |

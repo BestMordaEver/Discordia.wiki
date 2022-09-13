@@ -8,13 +8,18 @@ Represents a Discord guild member. Though one user may be a member in more than 
 
 | Name | Type | Description |
 |-|-|-|
-| activity | [[Activity]]/nil | The Activity that this presence represents. |
 | client | [[Client]] | A shortcut to the client object to which this container is visible. |
+| competing | [[Activity]]/nil | The competing Activity that this presence represents. |
+| custom | [[Activity]]/nil | The custom status Activity that this presence represents. |
 | desktopStatus | string | The user's desktop status (online, dnd, idle, offline). |
+| listening | [[Activity]]/nil | The listening Activity that this presence represents. |
 | mobileStatus | string | The user's mobile status (online, dnd, idle, offline). |
 | parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
+| playing | [[Activity]]/nil | The game Activity that this presence represents. |
 | status | string | The user's overall status (online, dnd, idle, offline). |
+| streaming | [[Activity]]/nil | The streaming Activity that this presence represents. |
 | user | [[User]] | The user that this presence represents. |
+| watching | [[Activity]]/nil | The watching Activity that this presence represents. |
 | webStatus | string | The user's web status (online, dnd, idle, offline). |
 
 ## Properties
@@ -30,6 +35,8 @@ Represents a Discord guild member. Though one user may be a member in more than 
 | nickname | string/nil | The member's nickname, if one is set. |
 | premiumSince | string/nil | The date and time at which the current member boosted the guild, represented as an ISO 8601 string plus microseconds when available. |
 | roles | [[ArrayIterable]] | An iterable array of guild roles that the member has. This does not explicitly include the default everyone role. Object order is not guaranteed. |
+| timedOut | boolean | Whether the member is timed out in its guild. |
+| timedOutUntil | string/nil | The raw communication_disabled_until member property. Note this may be provided even when the member's time out have expired. |
 | voiceChannel | [[GuildVoiceChannel]]/nil | The voice channel to which this member is connected in the current guild. |
 
 ## Methods Inherited From [[UserPresence]]
@@ -190,6 +197,16 @@ Removes a role from the member. If the member does not have the role, then no ac
 
 ----
 
+### removeTimeout()
+
+Removes the timeout of the member.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
 ### setNickname(nick)
 
 | Parameter | Type |
@@ -211,6 +228,34 @@ Sets the member's nickname. This must be between 1 and 32 characters in length. 
 | id | Channel-ID-Resolvable |
 
 Moves the member to a new voice channel, but only if the member has an active voice connection in the current guild. Due to complexities in voice state handling, the member's `voiceChannel` property will update asynchronously via WebSocket; not as a result of the HTTP request.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
+### timeoutFor(duration)
+
+| Parameter | Type |
+|-|-|
+| duration | [[Time]]/number |
+
+Sets a timeout for a guild member. `duration` is either `Time` object or a `number` of seconds representing how long the timeout lasts. To set an expiration date, use `timeoutUntil` instead.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
+### timeoutUntil(date)
+
+| Parameter | Type |
+|-|-|
+| date | [[Date]]/number |
+
+Sets a timeout for a guild member. `date` is either `Date` object or a UNIX epoch in seconds at which the member's timeout ends. To set a duration, use `timeoutFor` instead.
 
 *This method always makes an HTTP request.*
 

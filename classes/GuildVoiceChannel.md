@@ -1,10 +1,10 @@
-#### *extends [[GuildChannel]]*
+#### *extends [[GuildChannel]], [[TextChannel]]*
 
 Represents a voice channel in a Discord guild, where guild members can connect and communicate via voice chat.
 
 *Instances of this class should not be constructed by users.*
 
-## Properties Inherited From [[GuildChannel]]
+## Properties Inherited From [[GuildChannel]], [[TextChannel]]
 
 | Name | Type | Description |
 |-|-|-|
@@ -14,9 +14,11 @@ Represents a voice channel in a Discord guild, where guild members can connect a
 | guild | [[Guild]] | The guild in which this channel exists. |
 | id | string | The Snowflake ID that can be used to identify the object. This is guaranteed to be unique except in cases where an object shares the ID of its parent. |
 | mentionString | string | A string that, when included in a message content, may resolve as a link to a channel in the official Discord client. |
+| messages | [[WeakCache]] | An iterable weak cache of all messages that are visible to the client. Messages that are not referenced elsewhere are eventually garbage collected. To access a message that may exist but is not cached, use `TextChannel:getMessage`. |
 | name | string | The name of the channel. This should be between 2 and 100 characters in length. |
 | parent | [[Container]]/[[Client]] | The parent object of to which this container is a child. For example, the parent of a role is the guild in which the role exists. |
 | permissionOverwrites | [[Cache]] | An iterable cache of all overwrites that exist in this channel. To access an overwrite that may exist, but is not cached, use `GuildChannel:getPermissionOverwriteFor`. |
+| permissions | [[Permissions]]/nil | Computed permissions for the invoking user in the channel, including overwrites. Only included when part of the resolved data received on a slash command interaction. |
 | position | number | The position of the channel, where 0 is the highest. |
 | private | boolean | Whether the "everyone" role has permission to view this channel. In the Discord channel, private text channels are indicated with a lock icon and private voice channels are not visible. |
 | timestamp | string | The date and time at which this object was created by Discord, represented as an ISO 8601 string plus microseconds when available. Equivalent to `Date.fromSnowflake(Snowflake.id):toISO()`. |
@@ -29,9 +31,10 @@ Represents a voice channel in a Discord guild, where guild members can connect a
 | bitrate | number | The channel's bitrate in bits per second (bps). This should be between 8000 and 96000 (or 128000 for partnered servers). |
 | connectedMembers | [[TableIterable]] | An iterable of all users connected to the channel. |
 | connection | [[VoiceConnection]]/nil | The VoiceConnection for this channel if one exists. |
+| textEnabled | boolean | Whether this voice channel has a text channel attached to it. |
 | userLimit | number | The amount of users allowed to be in this channel. Users with `moveMembers` permission ignore this limit. |
 
-## Methods Inherited From [[GuildChannel]]
+## Methods Inherited From [[GuildChannel]], [[TextChannel]]
 
 ### __eq()
 
@@ -54,6 +57,16 @@ Returns `Snowflake.id`
 Defines the behavior of the `tostring` function. All containers follow the format `ClassName: hash`.
 
 **Returns:** string
+
+----
+
+### broadcastTyping()
+
+Indicates in the channel that the client's user "is typing".
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
 
 ----
 
@@ -91,6 +104,16 @@ Returns a unique Date object that represents when the object was created by Disc
 
 ----
 
+### getFirstMessage()
+
+Returns the first message found in the channel, if any exist. This is not a cache shortcut; an HTTP request is made each time this method is called.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[Message]]
+
+----
+
 ### getInvites()
 
 Returns a newly constructed cache of all invite objects for the channel. The cache and its objects are not automatically updated via gateway events. You must call this method again to get the updated objects.
@@ -98,6 +121,89 @@ Returns a newly constructed cache of all invite objects for the channel. The cac
 *This method always makes an HTTP request.*
 
 **Returns:** [[Cache]]
+
+----
+
+### getLastMessage()
+
+Returns the last message found in the channel, if any exist. This is not a cache shortcut; an HTTP request is made each time this method is called.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[Message]]
+
+----
+
+### getMessage(id)
+
+| Parameter | Type |
+|-|-|
+| id | Message-ID-Resolvable |
+
+Gets a message object by ID. If the object is already cached, then the cached object will be returned; otherwise, an HTTP request is made.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[Message]]
+
+----
+
+### getMessages(limit)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| limit | number | ✔ |
+
+Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[SecondaryCache]]
+
+----
+
+### getMessagesAfter(id, limit)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| id | Message-ID-Resolvable |  |
+| limit | number | ✔ |
+
+Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel after a specific id. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[SecondaryCache]]
+
+----
+
+### getMessagesAround(id, limit)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| id | Message-ID-Resolvable |  |
+| limit | number | ✔ |
+
+Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel around a specific point. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[SecondaryCache]]
+
+----
+
+### getMessagesBefore(id, limit)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| id | Message-ID-Resolvable |  |
+| limit | number | ✔ |
+
+Returns a newly constructed cache of between 1 and 100 (default = 50) message objects found in the channel before a specific id. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[SecondaryCache]]
 
 ----
 
@@ -112,6 +218,16 @@ Returns a permission overwrite object corresponding to the provided member or ro
 *This method only operates on data in memory.*
 
 **Returns:** [[PermissionOverwrite]]
+
+----
+
+### getPinnedMessages()
+
+Returns a newly constructed cache of up to 50 messages that are pinned in the channel. While the cache will never automatically gain or lose objects, the objects that it contains may be updated by gateway events.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[SecondaryCache]]
 
 ----
 
@@ -140,6 +256,35 @@ Moves a channel up its list. The parameter `n` indicates how many spaces the cha
 *This method always makes an HTTP request.*
 
 **Returns:** boolean
+
+----
+
+### send(content)
+
+| Parameter | Type |
+|-|-|
+| content | string/table |
+
+Sends a message to the channel. If `content` is a string, then this is simply sent as the message content. If it is a table, more advanced formatting is allowed. See [[managing messages]] for more information.
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[Message]]
+
+----
+
+### sendf(content, ...)
+
+| Parameter | Type |
+|-|-|
+| content | string |
+| ... | * |
+
+Sends a message to the channel with content formatted with `...` via `string.format`
+
+*This method always makes an HTTP request.*
+
+**Returns:** [[Message]]
 
 ----
 
